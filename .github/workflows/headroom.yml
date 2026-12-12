@@ -1,0 +1,57 @@
+name: Headroom installation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Casks/headroom.rb, .github/workflows/headroom.yml]
+
+permissions: {}
+
+jobs:
+  install:
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Install from the public tap
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test ! -e /Applications/Headroom.app
+          brew install --cask padmk/tap/headroom
+          codesign --verify --deep --strict /Applications/Headroom.app
+          version=$(plutil -extract CFBundleShortVersionString raw /Applications/Headroom.app/Contents/Info.plist)
+          test "$(memory-guard version)" = "$version"
+          echo "Installed $version"
+      - name: Launch the app and verify the login service
+        run: |
+          set -euo pipefail
+          open -g /Applications/Headroom.app
+          sleep 5
+          pgrep -x MemoryGuardBar
+          memory-guard service install
+          for _ in {1..20}; do
+            if memory-guard status --json -n 0 | jq -e '.service.running and .service.pid == .daemon_status.pid and .daemon_status.version == .version' >/dev/null; then
+              echo "Login service is sampling"
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Reinstall and remove the app
+        run: |
+          set -euo pipefail
+          plist="$HOME/Library/LaunchAgents/local.memory-guard.plist"
+          test -f "$plist"
+          brew reinstall --cask padmk/tap/headroom
+          test ! -e "$plist"
+          memory-guard service install
+          sleep 3
+          memory-guard service status | jq -e '.installed and .running'
+          brew uninstall --cask padmk/tap/headroom
+          test ! -e "$plist"
+          test ! -e /Applications/Headroom.app
+          test ! -L "$(brew --prefix)/bin/memory-guard"
+          if launchctl print "gui/$(id -u)/local.memory-guard" >/dev/null 2>&1; then exit 1; fi
+          if pgrep -x MemoryGuardBar; then exit 1; fi
