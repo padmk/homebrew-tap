@@ -5,8 +5,8 @@
 class Portside < Formula
   desc "Keep your local dev servers running, in one place"
   homepage "https://github.com/padmk/portside"
-  url "https://github.com/padmk/portside/archive/refs/tags/v0.12.2.tar.gz"
-  sha256 "4a78e649805389dc8118c2505224526fad45221b7a9ede7b6230afeb93542cf5"
+  url "https://github.com/padmk/portside/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "f6f246d8027a1f06642710bd2c7187a05f045139658a1913b50cf7977570d5ce"
   license "MIT"
 
   depends_on "go" => :build
