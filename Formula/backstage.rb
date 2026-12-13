@@ -5,8 +5,8 @@
 class Backstage < Formula
   desc "Let AI agents use your Mac's apps in the background"
   homepage "https://github.com/padmk/backstage"
-  url "https://github.com/padmk/backstage/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "e574364e839a94b73608281b385bfb77a7496444b7db65823f65dbe922e15ed9"
+  url "https://github.com/padmk/backstage/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "3ada1020a12c25f8d720ea0ed9838fb55ae47dcb630602d637545aed51b23ce7"
   license "MIT"
 
   depends_on arch: :arm64
