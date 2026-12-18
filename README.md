@@ -30,7 +30,7 @@ Use `memory-guard service uninstall` to stop the guard and remove its login serv
 - Update with `brew upgrade --cask padmk/tap/headroom`. Upgrading or reinstalling removes the bundled login service. Choose **Start guard** again or run `memory-guard service install` and check `memory-guard status`.
 - Remove the app and its login service with `brew uninstall --cask padmk/tap/headroom`. Settings and history stay on disk. Add `--zap` to remove them too. They are shared with other installations of the CLI.
 
-[Release notes and checksums](https://github.com/padmk/homebrew-tap/releases/tag/headroom-v1.0.1) · [Report an issue](https://github.com/padmk/homebrew-tap/issues)
+[Release notes and checksums](https://github.com/padmk/homebrew-tap/releases/tag/headroom-v1.0.2) · [Report an issue](https://github.com/padmk/homebrew-tap/issues)
 
 ## Portside
 
