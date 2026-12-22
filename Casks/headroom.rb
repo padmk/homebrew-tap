@@ -1,6 +1,6 @@
 cask "headroom" do
-  version "1.0.2"
-  sha256 "7905d7ef395e74c2f2d72474579c6a56c84ba0eef9e7706ae4dcd6c9a92befa2"
+  version "1.1.0"
+  sha256 "ffe5657925a7622256bcfc886a2774d1c952c82f239808ceea228e86b5e829fd"
 
   url "https://github.com/padmk/homebrew-tap/releases/download/headroom-v#{version}/Headroom-#{version}.zip"
   name "Headroom"
