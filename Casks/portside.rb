@@ -1,7 +1,7 @@
 # Rendered by .github/workflows/release.yml into the tap as Casks/portside.rb.
 cask "portside" do
-  version "0.13.2"
-  sha256 "fe41baf81ec583e031b59b8dd7d8b17768a401bfb3f702264d1bfeae4193f1b9"
+  version "0.13.3"
+  sha256 "15b252cded486554818875ed569bc85b1cebf86c8ed47233f2f7d23cb357ec81"
 
   url "https://github.com/padmk/portside/releases/download/v#{version}/Portside-#{version}.zip"
   name "Portside"
