@@ -5,8 +5,8 @@
 class Bruse < Formula
   desc "Background control of your real browser for local AI agents"
   homepage "https://github.com/padmk/bruse"
-  url "https://github.com/padmk/bruse/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "9641e996da781aedc5e7885822eb0bbe3cd9f055968ab671ae65540c4125a074"
+  url "https://github.com/padmk/bruse/archive/refs/tags/v0.34.0.tar.gz"
+  sha256 "c2c7c8258f5d1910b3d5ec36df9f6e2b44ae584a8fca5a4daca82ccd0e81f1d8"
   license "MIT"
 
   depends_on "node"
